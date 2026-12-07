@@ -58,9 +58,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 .more::after{content:" \2192";display:inline-block;margin-left:2px;transition:transform .15s}
 .more:hover::after{transform:translateX(3px)}
 
-/* Draft strip */
-.draft{background:var(--note);color:#5b4513;font-size:13px;text-align:center;padding:7px var(--gutter)}
-.draft b{font-weight:600}
 
 /* Header */
 .site-head{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
@@ -458,14 +455,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
   .to-top{padding:0;width:48px;justify-content:center}
 }
 @media print{
-  .draft,.site-head,.actions,.to-top{display:none}
+  .site-head,.actions,.to-top{display:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<div class="draft"><b>Draft for review</b> · Version 2 (third person, shorter)</div>
 
 <header class="site-head">
   <div class="wrap">

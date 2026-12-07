@@ -14,6 +14,5 @@ Then open http://localhost:8000.
 Netlify builds from `main` and publishes the repository root (see `netlify.toml`).
 
 ## Before launch
-- Remove the "Draft for review" bar at the top of `index.html`.
 - Remove `<meta name="robots" content="noindex, nofollow">` from `index.html`.
 - Remove the `X-Robots-Tag` header block from `netlify.toml`.
