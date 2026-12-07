@@ -1,0 +1,10 @@
+{
+  "name": "chiquita-canyon-response",
+  "private": true,
+  "type": "module",
+  "description": "Chiquita Canyon response page, plus a password-protected admin where Claude edits the page.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@netlify/blobs": "^11.1.12"
+  }
+}

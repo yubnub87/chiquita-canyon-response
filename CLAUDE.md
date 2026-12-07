@@ -38,6 +38,13 @@ minute after each push.
 - New images: WebP, no more than about twice their displayed size, `loading="lazy"`
   below the first screen.
 
+## Admin
+- `/admin/` lets the client edit the page by chatting with Claude (see README).
+  It edits a `draft` branch and publishes by moving `main`. Don't delete the
+  `draft` branch, and keep `netlify/` and `admin/` working when editing.
+- The admin's instructions to Claude are in `netlify/lib/agent.mjs`. If the
+  rules above change (facts, proportional charts), update them there too.
+
 ## Preview
 ```bash
 python3 -m http.server 8000

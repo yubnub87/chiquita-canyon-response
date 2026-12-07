@@ -1,6 +1,10 @@
-# Static page, no build step.
+# Static page, no build step. The admin's server code is in netlify/functions.
 [build]
   publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
 
 # Draft: keep it out of search engines. Remove this block at launch
 # (and the robots meta tag and "Draft for review" bar in index.html).
@@ -13,6 +17,17 @@
   for = "/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+    # The admin preview runs in a sandboxed frame, which loads fonts cross-origin.
+    Access-Control-Allow-Origin = "*"
+
+# Admin area: never cached, never indexed, never framed by other sites.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "same-origin"
 
 # Repository files that shouldn't be served.
 [[redirects]]
@@ -27,6 +42,26 @@
   force = true
 [[redirects]]
   from = "/netlify.toml"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/package.json"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/node_modules/*"
   to = "/404"
   status = 404
   force = true
