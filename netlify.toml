@@ -1,0 +1,15 @@
+# Static page, no build step.
+[build]
+  publish = "."
+
+# Draft: keep it out of search engines. Remove this block at launch
+# (and the robots meta tag and "Draft for review" bar in index.html).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
