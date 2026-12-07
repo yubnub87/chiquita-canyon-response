@@ -1,0 +1,50 @@
+# Working on this site
+
+This repository is the Chiquita Canyon "How Chiquita Canyon has responded" page.
+Netlify publishes `main` to https://chiquita-canyon-response.netlify.app/ about a
+minute after each push.
+
+## How changes go live
+- The owner wants finished changes committed and pushed straight to `main`
+  (no branches or pull requests, no asking first). Pushing to `main` publishes
+  the change; there is no separate approval step.
+- Before pushing, open the page in a browser (see "Preview" below) at desktop and
+  phone widths and check the change looks right and nothing else moved.
+- Write commit messages in plain English that say what changed on the page
+  (for example "Update hotline number" or "Add December 10 test results").
+- After pushing, tell the person what changed and that it will be live in about
+  a minute.
+
+## Facts and wording
+- This page makes public statements about air quality and health. Never invent,
+  round, re-word or "improve" a figure, date, claim or quote. Change wording only
+  when the person asks, using their words.
+- When a figure changes, update it everywhere it appears: the key figures at the
+  top, the section that discusses it, chart labels, hover tooltips (`data-tip`
+  attributes), the charts drawn from it, the share-image `og:image:alt` text, and
+  `og-image.png` if the figure is on it. Search the file for the old value.
+- If a request is unclear or would change what the page claims, ask before
+  changing it.
+
+## Design
+- Keep the existing design, colors, fonts and animations unless asked to change
+  them. Fonts are self-hosted in `fonts/` (Source Serif 4 and Public Sans).
+- Everything (HTML, CSS, JavaScript) is in `index.html`. Some charts are
+  proportional to the numbers: the readings bar (`.stack`, flex values), the
+  benzene bar (`.benz .fill` width = reading / 10 ppb), the relief bars (`.money`,
+  widths relative to $23.5M), the 19 sample dots, the 260 crew dots, the 96 day
+  squares and the 10-segment odor survey bar (generated in the script at the end
+  of the file). Keep them in step with the numbers.
+- New images: WebP, no more than about twice their displayed size, `loading="lazy"`
+  below the first screen.
+
+## Preview
+```bash
+python3 -m http.server 8000
+```
+Then open http://localhost:8000.
+
+## Launch checklist (when the client approves)
+- Remove `<meta name="robots" content="noindex, nofollow">` from `index.html`.
+- Remove the `X-Robots-Tag` header block from `netlify.toml`.
+- If the page moves to a custom domain, update the `og:url` and `og:image` addresses.
