@@ -406,6 +406,23 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 .anim .marks.in li{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.flow,.heat,.flame,.hero-topo,.test.in .sites i.flag{animation:none}}
 
+
+/* Menu button (phones and small tablets) */
+.menu-btn{display:none}
+@media (max-width:980px){
+  .site-head .wrap{position:relative}
+  .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:transparent;color:var(--ink);cursor:pointer;border-radius:4px}
+  .menu-btn span{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s ease,opacity .2s ease}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav{position:absolute;top:100%;left:0;right:0;margin-top:1px;flex-direction:column;gap:0;overflow:hidden;background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 18px 30px -20px rgba(15,37,31,.45);padding:6px var(--gutter) 14px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
+  .site-head.open .nav{visibility:visible;opacity:1;transform:none;transition:opacity .2s ease,transform .2s ease}
+  .nav a{font-size:18px;font-family:var(--serif);color:var(--ink);padding:14px 0;border-top:1px solid var(--rule)}
+  .nav a:first-child{border-top:0}
+  .nav a[aria-current="true"]::after{left:0;right:auto;top:50%;bottom:auto;width:3px;height:18px;transform:translate(-14px,-50%)}
+  .nav a[aria-current="true"]{color:var(--clay)}
+}
 /* Responsive */
 @media (max-width:980px){
   .keyfigs{grid-template-columns:1fr 1fr}
@@ -427,12 +444,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
   .marks li:nth-child(3){border-left:0}
   .marks li:nth-child(n+3){border-top:1px solid var(--rule)}
   .pair{grid-template-columns:1fr}
-  .brand span{display:none}
 }
 @media (max-width:760px){
   body{font-size:16.5px}
-  .site-head .wrap{flex-direction:column;align-items:stretch;gap:0;padding-top:10px}
-  .nav{margin:0 calc(var(--gutter) * -1);padding:0 calc(var(--gutter) - 11px)}
   .dateline .dot{display:none}
   .dateline{flex-direction:column;align-items:flex-start;gap:4px}
   .keyfigs{grid-template-columns:1fr;margin-left:calc(var(--gutter) * -1);margin-right:calc(var(--gutter) * -1)}
@@ -469,7 +483,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="#top">Chiquita Canyon <span>Landfill</span></a>
-    <nav class="nav" aria-label="On this page">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="On this page">
       <a href="#nov-16">Nov. 16 response</a>
       <a href="#results">Test results</a>
       <a href="#support">Community support</a>
@@ -989,6 +1004,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
     m.addEventListener('focus',function(){focusK(m.dataset.k)});
     m.addEventListener('blur',function(){focusK(null)});
   });
+
+
+  /* ---------- Mobile menu ---------- */
+  (function(){
+    var head=document.querySelector('.site-head'),btn=head&&head.querySelector('.menu-btn');if(!btn)return;
+    function set(open){head.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');btn.setAttribute('aria-label',open?'Close menu':'Open menu');}
+    btn.addEventListener('click',function(){set(btn.getAttribute('aria-expanded')!=='true');});
+    head.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&head.classList.contains('open')){set(false);btn.focus();}});
+    document.addEventListener('click',function(e){if(head.classList.contains('open')&&!head.contains(e.target))set(false);});
+    window.addEventListener('resize',function(){if(window.innerWidth>980)set(false);});
+  })();
 
   /* ---------- Floating back-to-top ---------- */
   var btn=document.getElementById('toTop');
