@@ -1,0 +1,22 @@
+// Cloudflare Workers configuration. Cloudflare deploys this repository's `main`
+// branch with `npx wrangler deploy`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chiquita-canyon-response",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // The page and its files are served straight from the repository root;
+  // .assetsignore lists what isn't served. Only /api/* runs the Worker code.
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Admin state (chat, drafts in progress, sign-in attempts) and Claude's work.
+  "durable_objects": {
+    "bindings": [{ "name": "ADMIN", "class_name": "Admin" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Admin"] }],
+  "observability": { "enabled": true }
+}

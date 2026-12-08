@@ -11,11 +11,21 @@ python3 -m http.server 8000
 Then open http://localhost:8000.
 
 ## Deploy
-Netlify builds from `main` and publishes the repository root (see `netlify.toml`).
+Moving from Netlify to Cloudflare. Until the Netlify site is deleted, both build
+from `main`:
+- Cloudflare Workers: `npx wrangler deploy` (see `wrangler.jsonc`, `worker/`).
+  `.assetsignore` lists repository files that aren't served.
+- Netlify: `netlify.toml`, `netlify/`.
+Response headers for both are in `_headers`. Once the Cloudflare site is live
+and checked, delete the Netlify site, then remove `netlify.toml`, `netlify/`
+and the `@netlify/blobs` dependency.
+
+Run the page and admin locally as Cloudflare does (needs a `.dev.vars` file with
+the settings below, ignored by git): `npm install && npx wrangler dev`.
 
 ## Before launch
 - Remove `<meta name="robots" content="noindex, nofollow">` from `index.html`.
-- Remove the `X-Robots-Tag` header block from `netlify.toml`.
+- Remove the `X-Robots-Tag` rule from `_headers`.
 
 ## Admin (edit the page by chatting with Claude)
 `/admin/` is a password-protected page where the client types a change in plain
@@ -28,7 +38,7 @@ shows the draft, and **Publish** moves it to `main` (Netlify then deploys it).
 - `netlify/functions/agent-background.mjs`: runs Claude for one message (background function, up to 15 minutes).
 - `netlify/lib/`: sign-in, storage (Netlify Blobs), GitHub and the Claude agent with its instructions.
 
-Netlify environment variables (Site configuration → Environment variables):
+Settings, in Cloudflare (Worker → Settings → Variables and Secrets, type **Secret**) and in Netlify (Site configuration → Environment variables):
 
 | Name | What it is |
 | --- | --- |

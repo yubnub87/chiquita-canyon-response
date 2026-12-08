@@ -1,0 +1,14 @@
+# Repository files that aren't part of the website.
+.git
+.gitignore
+.assetsignore
+.wrangler
+.dev.vars*
+node_modules
+worker
+netlify
+netlify.toml
+wrangler.jsonc
+package.json
+package-lock.json
+*.md

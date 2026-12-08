@@ -1,8 +1,9 @@
 # Working on this site
 
 This repository is the Chiquita Canyon "How Chiquita Canyon has responded" page.
-Netlify publishes `main` to https://chiquita-canyon-response.netlify.app/ about a
-minute after each push.
+`main` is deployed about a minute after each push. The site is moving from
+Netlify (https://chiquita-canyon-response.netlify.app/) to Cloudflare Workers;
+until the Netlify site is deleted, both deploy `main` (see README).
 
 ## How changes go live
 - The owner wants finished changes committed and pushed straight to `main`
@@ -41,9 +42,14 @@ minute after each push.
 ## Admin
 - `/admin/` lets the client edit the page by chatting with Claude (see README).
   It edits a `draft` branch and publishes by moving `main`. Don't delete the
-  `draft` branch, and keep `netlify/` and `admin/` working when editing.
-- The admin's instructions to Claude are in `netlify/lib/agent.mjs`. If the
-  rules above change (facts, proportional charts), update them there too.
+  `draft` branch, and keep `admin/`, `worker/` (Cloudflare) and `netlify/`
+  working when editing.
+- The admin's instructions to Claude are in `worker/lib/agent.mjs` and
+  `netlify/lib/agent.mjs`. If the rules above change (facts, proportional
+  charts), update them in both.
+- New files at the top level are served publicly unless listed in
+  `.assetsignore` (Cloudflare) and blocked in `netlify.toml`. Response headers
+  are in `_headers`.
 
 ## Preview
 ```bash
@@ -53,5 +59,5 @@ Then open http://localhost:8000.
 
 ## Launch checklist (when the client approves)
 - Remove `<meta name="robots" content="noindex, nofollow">` from `index.html`.
-- Remove the `X-Robots-Tag` header block from `netlify.toml`.
+- Remove the `X-Robots-Tag` rule from `_headers`.
 - If the page moves to a custom domain, update the `og:url` and `og:image` addresses.
