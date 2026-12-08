@@ -1,6 +1,6 @@
 // Password sign-in with a signed, HttpOnly session cookie.
 import crypto from "node:crypto";
-import { cfg } from "./config.mjs";
+import { store } from "./store.mjs";
 
 const COOKIE = "cc_admin";
 const SESSION_HOURS = 12;
@@ -10,7 +10,8 @@ const FAILURE_WINDOW_MS = 15 * 60 * 1000;
 // Signing key: SESSION_SECRET if set, otherwise derived from the admin password
 // and API key, so changing the password signs everyone out.
 function key() {
-  const base = cfg.SESSION_SECRET || `${cfg.ADMIN_PASSWORD || ""}|${cfg.ANTHROPIC_API_KEY || ""}`;
+  const base = process.env.SESSION_SECRET ||
+    `${process.env.ADMIN_PASSWORD || ""}|${process.env.ANTHROPIC_API_KEY || ""}`;
   return crypto.createHash("sha256").update("cc-admin-session|" + base).digest();
 }
 
@@ -24,6 +25,10 @@ function safeEqual(a, b) {
   return crypto.timingSafeEqual(x, y);
 }
 
+export function passwordConfigured() {
+  return Boolean(process.env.ADMIN_PASSWORD);
+}
+
 function cookieValue(req) {
   const raw = req.headers.get("cookie") || "";
   for (const part of raw.split(";")) {
@@ -35,7 +40,7 @@ function cookieValue(req) {
 
 export function isSignedIn(req) {
   const v = cookieValue(req);
-  if (!v || !cfg.ADMIN_PASSWORD) return false;
+  if (!v || !passwordConfigured()) return false;
   const [payload, mac] = v.split(".");
   if (!payload || !mac || !safeEqual(sign(payload), mac)) return false;
   try {
@@ -58,13 +63,14 @@ function failureKey(ip) {
   return "login-fail/" + crypto.createHash("sha256").update("cc|" + (ip || "unknown")).digest("hex").slice(0, 32);
 }
 
-export async function checkPassword(s, password, ip) {
-  if (!cfg.ADMIN_PASSWORD) return { ok: false, error: "The admin password isn't set up yet." };
+export async function checkPassword(password, ip) {
+  if (!passwordConfigured()) return { ok: false, error: "The admin password isn't set up yet." };
+  const s = store();
   const k = failureKey(ip);
   const rec = (await s.get(k)) || { count: 0, since: Date.now() };
   if (Date.now() - rec.since > FAILURE_WINDOW_MS) { rec.count = 0; rec.since = Date.now(); }
   if (rec.count >= MAX_FAILURES) return { ok: false, error: "Too many attempts. Try again in 15 minutes." };
-  if (typeof password === "string" && safeEqual(password, cfg.ADMIN_PASSWORD)) {
+  if (typeof password === "string" && safeEqual(password, process.env.ADMIN_PASSWORD)) {
     await s.del(k);
     return { ok: true };
   }

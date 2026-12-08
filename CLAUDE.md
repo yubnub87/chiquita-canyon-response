@@ -1,8 +1,8 @@
 # Working on this site
 
 This repository is the Chiquita Canyon "How Chiquita Canyon has responded" page.
-Cloudflare Workers deploys `main` (`npx wrangler deploy`, see `wrangler.jsonc`)
-about a minute after each push.
+Netlify publishes `main` to https://chiquita-canyon-response.netlify.app/ about a
+minute after each push.
 
 ## How changes go live
 - The owner wants finished changes committed and pushed straight to `main`
@@ -41,11 +41,9 @@ about a minute after each push.
 ## Admin
 - `/admin/` lets the client edit the page by chatting with Claude (see README).
   It edits a `draft` branch and publishes by moving `main`. Don't delete the
-  `draft` branch, and keep `worker/` and `admin/` working when editing.
-- The admin's instructions to Claude are in `worker/lib/agent.mjs`. If the
+  `draft` branch, and keep `netlify/` and `admin/` working when editing.
+- The admin's instructions to Claude are in `netlify/lib/agent.mjs`. If the
   rules above change (facts, proportional charts), update them there too.
-- New files at the top level are served publicly unless listed in
-  `.assetsignore`. Response headers are in `_headers`.
 
 ## Preview
 ```bash
@@ -55,5 +53,5 @@ Then open http://localhost:8000.
 
 ## Launch checklist (when the client approves)
 - Remove `<meta name="robots" content="noindex, nofollow">` from `index.html`.
-- Remove the `X-Robots-Tag` rule from `_headers`.
+- Remove the `X-Robots-Tag` header block from `netlify.toml`.
 - If the page moves to a custom domain, update the `og:url` and `og:image` addresses.

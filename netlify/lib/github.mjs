@@ -1,17 +1,15 @@
 // Minimal GitHub REST client for the one file the admin edits.
-import { cfg } from "./config.mjs";
-
+const API = "https://api.github.com";
+export const REPO = process.env.GITHUB_REPO || "yubnub87/chiquita-canyon-response";
 export const MAIN = "main";
 export const DRAFT = "draft";
 export const FILE = "index.html";
-const repo = () => cfg.GITHUB_REPO || "yubnub87/chiquita-canyon-response";
-const api = () => cfg.GITHUB_API_URL || "https://api.github.com"; // override only for local testing
 
 async function gh(method, path, body) {
-  const res = await fetch(`${api()}/repos/${repo()}${path}`, {
+  const res = await fetch(`${API}/repos/${REPO}${path}`, {
     method,
     headers: {
-      authorization: `Bearer ${cfg.GITHUB_TOKEN}`,
+      authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
       accept: "application/vnd.github+json",
       "x-github-api-version": "2022-11-28",
       "user-agent": "chiquita-canyon-admin",
@@ -24,7 +22,6 @@ async function gh(method, path, body) {
   if (!res.ok) {
     const err = new Error(`GitHub ${method} ${path} failed (${res.status}): ${data.message || ""}`);
     err.status = res.status;
-    err.github = true;
     throw err;
   }
   return data;
@@ -48,24 +45,16 @@ export async function compare(base, head) {
   return { ahead: c.ahead_by, behind: c.behind_by };
 }
 
-const decode = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
-const encode = (text) => Buffer.from(text, "utf8").toString("base64");
-
 export async function readFile(branch) {
   const f = await gh("GET", `/contents/${FILE}?ref=${encodeURIComponent(branch)}`);
   if (!f) return null;
-  return { text: decode(f.content), sha: f.sha };
+  return { text: Buffer.from(f.content, "base64").toString("utf8"), sha: f.sha };
 }
 
 export async function writeFile(branch, text, sha, message) {
-  const put = (s) => gh("PUT", `/contents/${FILE}`, { message, branch, sha: s, content: encode(text) });
-  let r;
-  try { r = await put(sha); } catch (e) {
-    // The draft moved since we read it (e.g. a retried step already saved): save on top of it.
-    if (e.status !== 409 && e.status !== 422) throw e;
-    const cur = await readFile(branch);
-    r = await put(cur.sha);
-  }
+  const r = await gh("PUT", `/contents/${FILE}`, {
+    message, branch, sha, content: Buffer.from(text, "utf8").toString("base64"),
+  });
   return { sha: r.content.sha, commit: r.commit.sha };
 }
 
@@ -78,9 +67,10 @@ export async function merge(base, head, message) {
 export async function ensureDraft() {
   const mainSha = await branchSha(MAIN);
   const draftSha = await branchSha(DRAFT);
-  if (!draftSha) { await setBranch(DRAFT, mainSha); return; }
+  if (!draftSha) { await setBranch(DRAFT, mainSha); return { reset: true }; }
   const c = await compare(MAIN, DRAFT);
-  if (c && c.ahead === 0 && c.behind > 0) await setBranch(DRAFT, mainSha);
+  if (c && c.ahead === 0 && c.behind > 0) { await setBranch(DRAFT, mainSha); return { reset: true }; }
+  return { reset: false };
 }
 
 export async function draftStatus() {

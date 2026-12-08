@@ -4,13 +4,7 @@
   "type": "module",
   "description": "Chiquita Canyon response page, plus a password-protected admin where Claude edits the page.",
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.18.0"
-  },
-  "devDependencies": {
-    "wrangler": "^4.171.1"
-  },
-  "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@netlify/blobs": "^11.1.12"
   }
 }
