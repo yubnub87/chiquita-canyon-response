@@ -2,7 +2,7 @@
 
 This repository is the Chiquita Canyon "How Chiquita Canyon has responded" page.
 `main` is deployed about a minute after each push to Cloudflare Workers at
-https://chiquita-canyon-response.evan-07c.workers.dev/. The old Netlify copy
+https://chiquita-canyon-response.flexpoint.workers.dev/. The old Netlify copy
 (https://chiquita-canyon-response.netlify.app/) also deploys `main` until it's
 deleted (see README).
 
