@@ -16,6 +16,11 @@ from `main`:
 - Cloudflare Workers: `npx wrangler deploy` (see `wrangler.jsonc`, `worker/`).
   `.assetsignore` lists repository files that aren't served.
 - Netlify: `netlify.toml`, `netlify/`.
+Cloudflare build settings (Worker → Settings → Build): production branch
+`main`, deploy command `npx wrangler deploy`, and **Disable builds** off.
+Builds of the admin's `draft` branch fail as previews; that's harmless, as
+only `main` goes live.
+
 Response headers for both are in `_headers`. Once the Cloudflare site is live
 and checked, delete the Netlify site, then remove `netlify.toml`, `netlify/`
 and the `@netlify/blobs` dependency.
