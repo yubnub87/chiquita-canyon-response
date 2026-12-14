@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://chiquita-canyon-response.evan-07c.workers.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="How Chiquita Canyon has responded: 0 validated air readings above California’s acute health-based exposure levels, 30,000+ chemical readings, $23.5M in direct relief, 352 gas extraction wells.">
+<meta property="og:image:alt" content="How Chiquita Canyon has responded: 0 validated offsite air readings above California’s acute health-based exposure levels and 30,000+ chemical readings, Nov. 16 to Dec. 3; $23.5M in direct relief; 402 gas extraction wells.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -177,9 +177,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 .zeros div{border:1px solid var(--rule);background:var(--white);padding:12px 12px 10px;font-size:13px;color:var(--ink-soft);line-height:1.3}
 .zeros b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;color:var(--green-mid);line-height:1;margin-bottom:6px}
 
-.sites{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:340px}
-.sites i{aspect-ratio:1;border-radius:50%;background:var(--green-mid)}
-.sites i.flag{background:var(--clay);box-shadow:0 0 0 4px var(--clay-tint)}
 .fig-legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--ink-mute);margin-top:14px}
 .fig-legend span{display:flex;align-items:center;gap:7px}
 .fig-legend span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--green-mid)}
@@ -340,9 +337,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 .stack div:hover,.money .bar:hover,.survey-bar i:hover{filter:brightness(1.25)}
 .zeros div{transition:border-color .15s,transform .2s,opacity .5s}
 .zeros div:hover{border-color:var(--green-mid);transform:translateY(-2px)}
-.crew-dots i,.sites i,.days i,.survey-bar i{transition:opacity .35s ease,transform .35s ease,filter .15s}
+.crew-dots i,.days i,.survey-bar i{transition:opacity .35s ease,transform .35s ease,filter .15s}
 .crew-dots.hl-reg i:not(.reg),.crew-dots.hl-add i.reg{opacity:.15!important}
-.sites i:hover,.days i:hover{transform:scale(1.3)!important}
+.days i:hover{transform:scale(1.3)!important}
 
 /* Diagram interaction */
 .diagram .part{transition:opacity .25s}
@@ -360,8 +357,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 @keyframes flame{0%,100%{transform:scale(1,1)}30%{transform:scale(.88,1.14)}60%{transform:scale(1.06,.94)}}
 .hero-topo{animation:drift 40s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(-30px,14px,0) scale(1.04)}}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 4px var(--clay-tint)}50%{box-shadow:0 0 0 10px rgba(241,217,201,.3)}}
-.test.in .sites i.flag{animation:pulse 2.4s ease-in-out 1.6s infinite}
 .clock .hand{transform-box:view-box;transform-origin:50px 50px;transform:rotate(105deg)}
 .clock .arc{stroke-dasharray:74;stroke-dashoffset:0}
 
@@ -391,9 +386,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 .anim .zeros div{opacity:0;transform:translateY(10px)}
 .anim .zeros div:nth-child(2){transition-delay:.15s}.anim .zeros div:nth-child(3){transition-delay:.3s}
 .anim .test.in .zeros div{opacity:1;transform:none}
-.anim .sites i{opacity:0;transform:scale(0);transition-delay:calc(var(--i) * 45ms + .3s)}
-.anim .test.in .sites i{opacity:1;transform:none}
-.anim .test.in .sites.touched i{transition-delay:0s}
 .anim .clock .hand{transform:rotate(0);transition:transform 1.6s cubic-bezier(.4,0,.2,1) .4s}
 .anim .clock .arc{stroke-dashoffset:74;transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1) .4s}
 .anim .clock .wedge{opacity:0;transition:opacity .6s ease 1.6s}
@@ -414,7 +406,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 .anim .odor-card.in .survey-bar i{transform:none}
 .anim .marks li{opacity:0;transform:translateY(16px);transition-delay:calc(var(--i) * .12s),calc(var(--i) * .12s),0s}
 .anim .marks.in li{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.flow,.heat,.flame,.hero-topo,.test.in .sites i.flag{animation:none}}
+@media (prefers-reduced-motion:reduce){.flow,.heat,.flame,.hero-topo{animation:none}}
 
 
 /* Menu button (phones and small tablets) */
@@ -485,6 +477,34 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 @media print{
   .site-head,.actions,.to-top{display:none}
 }
+
+/* Op-ed link (hero) */
+.oped{margin-top:22px;padding-left:14px;border-left:2px solid #f0b48f;font-size:16.5px;line-height:1.5;color:#d3dfd8;max-width:36em}
+.oped a{color:#f0b48f;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.oped a:hover{color:#fff}
+
+/* Hotel accommodations */
+.stay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:48px;align-items:start}
+.stay-dates{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;background:var(--white);padding:24px 28px}
+.stay-dates .kicker{display:block;margin-bottom:8px}
+.stay-dates b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,46px);line-height:1;color:var(--green-deep);letter-spacing:-.02em}
+.stay-dates small{display:block;margin-top:6px;font-size:14px;color:var(--ink-soft)}
+.stay-dates svg{width:40px;height:16px;color:var(--clay)}
+.stay .subhead{margin:34px 0 8px}
+.stay > div > .subhead:first-child{margin-top:0}
+.stay p{font-size:16.5px;line-height:1.6;color:var(--ink-soft)}
+.stay p + p{margin-top:10px}
+.stay .ids{margin-top:10px;font-size:16.5px;line-height:1.6;color:var(--ink-soft)}
+.stay .ids li{position:relative;padding-left:20px;margin-top:6px}
+.stay .ids li::before{content:"";position:absolute;left:2px;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--green-mid)}
+.hotels{margin-top:14px;border-top:1px solid var(--rule)}
+.hotels li{display:grid;grid-template-columns:28px 1fr;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.hotels .n{grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--green-mid);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.hotels b{font-family:var(--serif);font-weight:600;font-size:18.5px;letter-spacing:-.01em;line-height:1.3}
+.hotels a{font-size:15px;color:var(--green-mid);text-underline-offset:3px}
+.hotels a::after{content:" \2197";font-size:13px}
+@media (max-width:860px){.stay{grid-template-columns:1fr}}
+@media (max-width:420px){.stay-dates{padding:20px;gap:12px}.stay-dates svg{width:24px}}
 </style>
 </head>
 <body>
@@ -511,14 +531,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 <section class="hero" id="top">
   <svg class="hero-topo" id="topo" aria-hidden="true"></svg>
   <div class="wrap">
-    <p class="dateline"><span class="tag">Response summary</span><span class="dot" aria-hidden="true"></span><span>Information as of December&nbsp;4, 2026</span></p>
+    <p class="dateline"><span class="tag">Response summary</span><span class="dot" aria-hidden="true"></span><span>Information as of December&nbsp;14, 2026</span></p>
     <h1>How Chiquita Canyon has <em>responded</em></h1>
     <p class="dek">What happened on November 16, what testing found, the support offered to neighbors, and the long-term work to control the landfill reaction.</p>
+    <p class="oped">Chiquita Canyon residents deserve the facts. <a href="https://signalscv.com/2026/12/kevin-green-chiquita-canyon-residents-deserve-the-facts/" target="_blank" rel="noopener">Read more here.</a></p>
     <ul class="keyfigs">
-      <li><a href="#results"><span class="num">0</span><p>validated air readings above California’s acute health-based exposure levels, Nov.&nbsp;16 to Dec.&nbsp;3</p><span class="go">See test results</span></a></li>
-      <li><a href="#results"><span class="num">30,000+</span><p>chemical readings taken in and around the community</p><span class="go">See test results</span></a></li>
+      <li><a href="#results"><span class="num">0</span><p>validated offsite air readings above California’s acute health-based exposure levels, Nov.&nbsp;16 to Dec.&nbsp;3</p><span class="go">See test results</span></a></li>
+      <li><a href="#results"><span class="num">30,000+</span><p>chemical readings taken in and around the community, Nov.&nbsp;16 to Dec.&nbsp;3</p><span class="go">See test results</span></a></li>
       <li><a href="#support"><span class="num">$23.5M</span><p>in direct relief paid to neighbors, March 2024 to February 2025</p><span class="go">See community support</span></a></li>
-      <li><a href="#long-term"><span class="num">352</span><p>gas extraction wells installed to control the landfill reaction</p><span class="go">See long-term work</span></a></li>
+      <li><a href="#long-term"><span class="num">402</span><p>gas extraction wells installed to control the landfill reaction</p><span class="go">See long-term work</span></a></li>
     </ul>
   </div>
 </section>
@@ -568,8 +589,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
     </div>
 
     <figure class="readings-total">
-      <div class="stack"><div class="a" tabindex="0" data-tip="Community air stations|About 20,500 readings of eight compounds, Nov. 16 to Dec. 3. None above California’s acute health-based exposure levels.">~20,500</div><div class="b" tabindex="0" data-tip="Neighborhood readings|More than 13,500 readings by an outside toxicology firm across Val Verde, Hasley Canyon and Castaic. Zero detections of chemicals of concern.">13,500+</div></div>
-      <figcaption class="stack-legend"><span>Community air stations, eight compounds</span><span>Neighborhood readings by an outside toxicology firm</span></figcaption>
+      <div class="stack"><div class="a" tabindex="0" data-tip="Community air stations|About 20,500 readings, Nov. 16 to Dec. 3. None above California’s acute health-based exposure levels.">~20,500</div><div class="b" tabindex="0" data-tip="Neighborhood readings|More than 13,500 readings by an outside toxicology firm across Val Verde, Hasley Canyon and Castaic. Zero detections of chemicals of concern.">13,500+</div></div>
+      <figcaption class="stack-legend"><span>Community air stations</span><span>Neighborhood readings by an outside toxicology firm</span></figcaption>
     </figure>
 
     <div class="tests">
@@ -577,9 +598,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
         <p class="kicker">Community air stations</p>
         <div class="row"><span class="num">0</span></div>
         <h3>validated readings above California’s acute health-based exposure levels</h3>
-        <p>About 20,500 readings of eight compounds. The highest benzene reading was 1.4 parts per billion; the state threshold is&nbsp;8.</p>
+        <p>About 20,500 readings in testing conducted between November&nbsp;16 and December&nbsp;3. The highest benzene reading was 1.4 parts per billion; the state threshold is&nbsp;8.</p>
         <figure class="benz" aria-label="Highest benzene reading 1.4 parts per billion against a state threshold of 8">
-          <div class="track" tabindex="0" data-tip="Benzene, highest reading|1.4 parts per billion, less than a fifth of the state threshold of 8 ppb."><div class="fill"></div><span class="val">Highest: 1.4</span><div class="limit"><span>State threshold: 8</span></div></div>
+          <div class="track" tabindex="0" data-tip="Benzene, highest reading|1.4 parts per billion in testing Nov. 16 to Dec. 3, less than a fifth of the state threshold of 8 ppb."><div class="fill"></div><span class="val">Highest: 1.4</span><div class="limit"><span>State threshold: 8</span></div></div>
           <div class="scale"><span style="left:0">0</span><span style="left:20%">2</span><span style="left:40%">4</span><span style="left:60%">6</span><span style="left:80%">8</span><span style="left:100%">10</span></div>
           <figcaption>Benzene, parts per billion</figcaption>
         </figure>
@@ -601,11 +622,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
         <p class="kicker">Released material</p>
         <div class="row"><span class="num">19</span></div>
         <h3>locations sampled on the landfill, where the material was most concentrated</h3>
-        <p>Results went to regulators within days. Taken as a whole, they classify the material as non-hazardous waste. Two results from one location came back high, for copper and on a follow-up lead test; across all samples, the average for both metals was below the state limit.</p>
-        <figure>
-          <div class="sites" id="sites" aria-hidden="true"></div>
-          <figcaption class="fig-legend"><span>Sampled location</span><span class="flag">One location with two high results</span></figcaption>
-        </figure>
+        <p>Results went to regulators within days. Taken as a whole, they classify the material as non-hazardous waste with the average of constituents below state and federal limits.</p>
       </article>
 
       <article class="test">
@@ -661,7 +678,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
     </div>
 
     <div class="period watch" aria-hidden="true"><b>Nov. 17</b><span class="bar"></span><b>Dec. 3</b></div>
-    <p class="note"><span class="kicker">Please note</span><span><b>These offers ran through December&nbsp;3.</b> For what is available today, see Chiquita Canyon’s <a href="https://chiquitacanyon.com/odor-mitigation/recent-updates/" target="_blank" rel="noopener">Recent Updates page</a> or email <a href="mailto:info@chiquitacanyon.com">info@chiquitacanyon.com</a>.</span></p>
+    <p class="note"><span class="kicker">Please note</span><span><b>These offers ran through December&nbsp;3.</b> Hotel accommodations are being offered again from December&nbsp;12 through December&nbsp;25: <a href="#hotels">see the details</a>. For anything else available today, see Chiquita Canyon’s <a href="https://chiquitacanyon.com/odor-mitigation/recent-updates/" target="_blank" rel="noopener">Recent Updates page</a> or email <a href="mailto:info@chiquitacanyon.com">info@chiquitacanyon.com</a>.</span></p>
 
     <div class="relief">
       <div>
@@ -700,7 +717,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 
     <figure class="diagram watch" id="diagram">
       <div class="diagram-scroll">
-      <svg viewBox="0 0 1000 400" role="img" aria-label="Simplified cross-section of the landfill: gas extraction wells and pumps reach into the reaction area, temperature probes surround it, and thermal oxidizers and a flare at the surface destroy the captured gas.">
+      <svg viewBox="0 0 1000 400" role="img" aria-label="Simplified cross-section of the landfill: gas extraction wells and pumps reach into the reaction area, temperature probes surround it, and thermal oxidizers and flares at the surface destroy the captured gas.">
         <defs>
           <radialGradient id="heat" cx="50%" cy="50%" r="50%">
             <stop offset="0" stop-color="#d9733f" stop-opacity=".85"/>
@@ -731,37 +748,39 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
         <g fill="#15322a">
           <rect x="223" y="124" width="14" height="12"/><rect x="283" y="121" width="14" height="12"/><rect x="343" y="119" width="14" height="12"/><rect x="403" y="117" width="14" height="12"/><rect x="463" y="115" width="14" height="12"/>
         </g>
-        <g class="hs" data-k="1" stroke="transparent" stroke-width="16" data-tip="352 gas extraction wells|Installed through Nov. 13, 2026, to pull gas out of the landfill."><line x1="230" y1="124" x2="230" y2="262"/><line x1="290" y1="121" x2="290" y2="280"/><line x1="350" y1="119" x2="350" y2="236"/><line x1="410" y1="117" x2="410" y2="280"/><line x1="470" y1="115" x2="470" y2="266"/></g></g>
+        <g class="hs" data-k="1" stroke="transparent" stroke-width="16" data-tip="402 gas extraction wells|Installed through Nov. 13, 2026, to pull gas out of the landfill."><line x1="230" y1="124" x2="230" y2="262"/><line x1="290" y1="121" x2="290" y2="280"/><line x1="350" y1="119" x2="350" y2="236"/><line x1="410" y1="117" x2="410" y2="280"/><line x1="470" y1="115" x2="470" y2="266"/></g></g>
         <g class="part p2"><g class="pumps" fill="#2f6a55" stroke="#fffdf8" stroke-width="1.5">
           <rect x="224" y="268" width="12" height="20" rx="3"/><rect x="284" y="282" width="12" height="20" rx="3"/><rect x="404" y="282" width="12" height="20" rx="3"/><rect x="464" y="268" width="12" height="20" rx="3"/>
         </g>
         <g class="hs" data-k="2" fill="transparent" data-tip="200+ pumps|Drawing liquid out of the gas extraction wells."><rect x="216" y="262" width="28" height="32"/><rect x="276" y="276" width="28" height="32"/><rect x="396" y="276" width="28" height="32"/><rect x="456" y="262" width="28" height="32"/></g></g>
-        <path d="M230 112 H470 C560 104 640 102 700 102 H880" fill="none" stroke="#15322a" stroke-width="2.5"/>
-        <path class="flow" d="M230 112 H470 C560 104 640 102 700 102 H880 V250" fill="none" stroke="#f0b48f" stroke-width="2.5" stroke-dasharray="6 16"/>
+        <path d="M230 112 H470 C560 104 640 102 700 102 H883.5" fill="none" stroke="#15322a" stroke-width="2.5"/>
+        <path class="flow" d="M230 112 H470 C560 104 640 102 700 102 H883.5 V250" fill="none" stroke="#f0b48f" stroke-width="2.5" stroke-dasharray="6 16"/>
         <g stroke="#15322a" stroke-width="2.5"><line x1="230" y1="112" x2="230" y2="124"/><line x1="290" y1="112" x2="290" y2="121"/><line x1="350" y1="112" x2="350" y2="119"/><line x1="410" y1="112" x2="410" y2="117"/><line x1="470" y1="112" x2="470" y2="115"/></g>
         <g class="part p4"><g class="probes" fill="#fffdf8" stroke="#b0552b" stroke-width="2">
           <circle cx="175" cy="250" r="5"/><circle cx="200" cy="300" r="5"/><circle cx="260" cy="190" r="5"/><circle cx="320" cy="180" r="5"/><circle cx="385" cy="178" r="5"/><circle cx="445" cy="190" r="5"/><circle cx="525" cy="230" r="5"/><circle cx="538" cy="262" r="5"/><circle cx="330" cy="304" r="5"/><circle cx="260" cy="322" r="5"/>
         </g>
         <g class="hs" data-k="4" fill="transparent" data-tip="40 temperature probes|Tracking temperatures in and around the reaction area."><circle cx="175" cy="250" r="13"/><circle cx="200" cy="300" r="13"/><circle cx="260" cy="190" r="13"/><circle cx="320" cy="180" r="13"/><circle cx="385" cy="178" r="13"/><circle cx="445" cy="190" r="13"/><circle cx="525" cy="230" r="13"/><circle cx="538" cy="262" r="13"/><circle cx="330" cy="304" r="13"/><circle cx="260" cy="322" r="13"/></g></g>
         <g class="part p3"><g fill="#15322a">
-          <rect x="850" y="258" width="26" height="82"/><rect x="884" y="250" width="26" height="90"/><rect x="918" y="258" width="26" height="82"/>
-          <rect x="958" y="150" width="8" height="190"/>
+          <rect x="838" y="258" width="15" height="82"/><rect x="857" y="254" width="15" height="86"/><rect x="876" y="250" width="15" height="90"/><rect x="895" y="254" width="15" height="86"/><rect x="914" y="258" width="15" height="82"/>
+          <rect x="940" y="150" width="15" height="190"/><rect x="959" y="150" width="15" height="190"/><rect x="978" y="150" width="15" height="190"/>
         </g>
-        <path d="M880 102 V250" stroke="#15322a" stroke-width="2.5" fill="none"/>
-        <path class="flame" d="M962 150 C952 136 958 124 962 112 C968 124 974 134 962 150Z" fill="#d9733f"/>
-        <rect class="hs" data-k="3" x="842" y="104" width="134" height="240" fill="transparent" data-tip="3 thermal oxidizers + a new permanent flare|Destroying the gas captured by the wells."/></g>
+        <path d="M883.5 102 V250" stroke="#15322a" stroke-width="2.5" fill="none"/>
+        <path d="M883.5 102 H985.5 M947.5 102 V150 M966.5 102 V150 M985.5 102 V150" stroke="#15322a" stroke-width="2" fill="none"/>
+        <g fill="#f6dccb"><rect x="943" y="156" width="9" height="30" rx="1.5"/><rect x="962" y="156" width="9" height="30" rx="1.5"/><rect x="981" y="156" width="9" height="30" rx="1.5"/></g>
+        <g fill="#d9733f"><path class="flame" d="M947.5 184 C943.5 176 946 169 947.5 162 C949.5 169 951.5 176 947.5 184Z"/><path class="flame" style="animation-delay:-.4s" d="M966.5 184 C962.5 176 965 169 966.5 162 C968.5 169 970.5 176 966.5 184Z"/><path class="flame" style="animation-delay:-.8s" d="M985.5 184 C981.5 176 984 169 985.5 162 C987.5 169 989.5 176 985.5 184Z"/></g>
+        <rect class="hs" data-k="3" x="832" y="96" width="166" height="248" fill="transparent" data-tip="5 thermal oxidizers + 3 permanent flares|Destroying the gas captured by the wells."/></g>
         <path d="M690 96 l10 6 -10 6" fill="none" stroke="#15322a" stroke-width="2"/>
         <g font-family="Public Sans,sans-serif" font-size="13" fill="#4a524c">
           <text x="620" y="90">Captured gas</text>
-          <text x="897" y="366" text-anchor="middle">Oxidizers + flare</text>
+          <text x="915" y="366" text-anchor="middle">Oxidizers + flares</text>
         </g>
         <g font-family="Public Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle">
           <line x1="185" y1="104" x2="224" y2="128" stroke="#b0552b" stroke-width="1.5"/>
           <circle cx="170" cy="96" r="15" fill="#b0552b"/><text x="170" y="101" fill="#fff">1</text>
           <line x1="560" y1="296" x2="480" y2="280" stroke="#b0552b" stroke-width="1.5"/>
           <circle cx="600" cy="300" r="15" fill="#b0552b"/><text x="600" y="305" fill="#fff">2</text>
-          <circle cx="826" cy="236" r="15" fill="#b0552b"/><text x="826" y="241" fill="#fff">3</text>
-          <line x1="841" y1="240" x2="852" y2="262" stroke="#b0552b" stroke-width="1.5"/>
+          <circle cx="822" cy="236" r="15" fill="#b0552b"/><text x="822" y="241" fill="#fff">3</text>
+          <line x1="834" y1="249" x2="841" y2="262" stroke="#b0552b" stroke-width="1.5"/>
           <line x1="133" y1="223" x2="170" y2="246" stroke="#b0552b" stroke-width="1.5"/>
           <circle cx="120" cy="215" r="15" fill="#b0552b"/><text x="120" y="220" fill="#fff">4</text>
         </g>
@@ -771,10 +790,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
       <figcaption class="cap"><span>Simplified cross-section · not to scale</span><span class="swipe">Swipe to see all →</span></figcaption>
     </figure>
     <ul class="marks watch">
-      <li data-k="1" tabindex="0"><span class="tag">1</span><span class="num">352</span><p>gas extraction wells installed through Nov.&nbsp;13, 2026</p></li>
+      <li data-k="1" tabindex="0"><span class="tag">1</span><span class="num">402</span><p>gas extraction wells installed through Nov.&nbsp;13, 2026</p></li>
       <li data-k="2" tabindex="0"><span class="tag">2</span><span class="num">200+</span><p>pumps drawing liquid out of those wells</p></li>
-      <li data-k="3" tabindex="0"><span class="tag">3</span><span class="num">3</span><p>thermal oxidizers, plus a new permanent flare, destroying the gas captured</p></li>
-      <li data-k="4" tabindex="0"><span class="tag">4</span><span class="num">40</span><p>probes tracking temperatures in and around the reaction area</p></li>
+      <li data-k="3" tabindex="0"><span class="tag">3</span><span class="num">5</span><p>thermal oxidizers, plus 3 permanent flares, destroying the gas captured</p></li>
+      <li data-k="4" tabindex="0"><span class="tag">4</span><span class="num">40</span><p>probes tracking temperatures in and around the reaction mitigation area</p></li>
     </ul>
 
     <div class="pair">
@@ -782,7 +801,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
         <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l16 14 10-8 26 30"/><path d="M46 50h12V38"/></svg>
         <div>
           <h3 class="subhead">Results before November 16</h3>
-          <p>Testing in July 2026 showed the lowest methane emissions since testing began in 2023.</p>
+          <p>Testing in July 2026 showed the lowest methane surface emission rate since testing began in 2023.</p>
         </div>
       </div>
       <div class="oversee">
@@ -857,6 +876,53 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
   </div>
 </section>
 
+<!-- HOTEL ACCOMMODATIONS (Dec. 12 to 25, 2026: remove after the program ends) -->
+<section class="band paper" id="hotels" aria-labelledby="h-hotels">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Hotel accommodations</p>
+      <h2 id="h-hotels">Hotel accommodations resume December&nbsp;12 through December&nbsp;25</h2>
+      <p class="lede">While air monitoring results continue to indicate that relocation is not necessary, Chiquita is resuming hotel accommodations for eligible residents of Val Verde and Hasley Hills. Accommodations begin Saturday, December&nbsp;12, with hotel checkout on Friday, December&nbsp;25.</p>
+    </div>
+
+    <div class="stay">
+      <div>
+        <div class="stay-dates">
+          <div><span class="kicker">Check-in from</span><b>Dec.&nbsp;12</b><small>Saturday</small></div>
+          <svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h34M30 2l6 6-6 6"/></svg>
+          <div><span class="kicker">Checkout by</span><b>Dec.&nbsp;25</b><small>Friday</small></div>
+        </div>
+        <h3 class="subhead">Hotel accommodations</h3>
+        <p>Accommodations are only available to residents of Val Verde and Hasley Hills.</p>
+        <h3 class="subhead">Dates</h3>
+        <p>Check-in begins Saturday, December&nbsp;12 at the hotel’s standard check-in time. The program ends at the hotel’s standard checkout time on Friday, December&nbsp;25.</p>
+        <h3 class="subhead">Participating hotels</h3>
+        <ol class="hotels">
+          <li><span class="n" aria-hidden="true">1</span><b>Days Inn Castaic</b><a href="https://www.google.com/maps/search/31410+Castaic+Road,+Castaic,+CA" target="_blank" rel="noopener">31410 Castaic Road, Castaic, CA</a></li>
+          <li><span class="n" aria-hidden="true">2</span><b>Best Western Valencia/Six Flags</b><a href="https://www.google.com/maps/search/27513+Wayne+Mills+Place,+Valencia,+CA" target="_blank" rel="noopener">27513 Wayne Mills Place, Valencia, CA</a></li>
+          <li><span class="n" aria-hidden="true">3</span><b>Holiday Inn Express Valencia–Santa Clarita</b><a href="https://www.google.com/maps/search/27501+Wayne+Mills+Place,+Valencia,+CA" target="_blank" rel="noopener">27501 Wayne Mills Place, Valencia, CA</a></li>
+          <li><span class="n" aria-hidden="true">4</span><b>Embassy Suites Valencia</b><a href="https://www.google.com/maps/search/28508+Westinghouse+Place,+Valencia,+CA" target="_blank" rel="noopener">28508 Westinghouse Place, Valencia, CA</a></li>
+          <li><span class="n" aria-hidden="true">5</span><b>Hyatt Regency Valencia</b><a href="https://www.google.com/maps/search/24500+Town+Center+Drive,+Valencia,+CA" target="_blank" rel="noopener">24500 Town Center Drive, Valencia, CA</a></li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="subhead">How to check in</h3>
+        <p>Chiquita Canyon pays for the room in advance. You don’t need to make a reservation or pay for the room. To check in, tell the front desk you are staying under the Chiquita Canyon reservation and bring one of the following:</p>
+        <ul class="ids">
+          <li>A valid government-issued photo ID that shows an address in Val Verde or Hasley Hills, or</li>
+          <li>A valid government-issued photo ID together with proof of residency, such as a recent utility bill, lease or property tax statement. The name on the document must match the name on the ID.</li>
+        </ul>
+        <h3 class="subhead">Room availability</h3>
+        <p>Rooms at each hotel are limited and assigned first come, first served while rooms remain available. If you arrive at one of the hotels and all rooms have been reserved, please proceed to another participating hotel listed above.</p>
+        <h3 class="subhead">Guest responsibilities</h3>
+        <p>Guests must follow all hotel policies and rules, as well as any directions from hotel staff, throughout their stay. Chiquita Canyon covers the cost of the room only. Chiquita Canyon is not responsible for incidental charges, including food and beverage, parking, phone charges and any other charges added to the room. It is also not responsible for damage to hotel property, smoking or cleaning fees, or any other fees or penalties the hotel assesses. All such charges are the responsibility of the guest registered to the room. The hotel may ask for a credit card or deposit at check-in to cover these charges.</p>
+      </div>
+    </div>
+
+    <p class="note"><span class="kicker">Questions</span><span>For questions about these community services, please contact Chiquita at <a href="mailto:info@chiquitacanyon.com">info@chiquitacanyon.com</a>. Chiquita will continue to provide updates as additional information becomes available.</span></p>
+  </div>
+</section>
+
 <!-- 06 · CONTACT -->
 <section class="band dark" id="contact" aria-labelledby="h-contact">
   <div class="wrap">
@@ -888,7 +954,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 <footer class="site-foot">
   <div class="wrap">
     <a class="brand" href="#top">Chiquita Canyon <span>Landfill</span></a>
-    <p>Information as of December 4, 2026. Figures come from Chiquita Canyon’s published updates, its December 3, 2026 court filing and the public reports linked above.</p>
+    <p>Information as of December 14, 2026. Figures come from Chiquita Canyon’s published updates, its December 3, 2026 court filing and the public reports linked above.</p>
   </div>
 </footer>
 
@@ -908,10 +974,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
   fill('crew',260,function(c,i){
     if(i<60){c.className='reg';c.setAttribute('data-tip','Regular team|The regular team of about 60 people.');c.dataset.grp='reg';}
     else{c.setAttribute('data-tip','Added personnel|About 200 more people brought in for the cleanup from Nov. 17.');c.dataset.grp='add';}
-  });
-  fill('sites',19,function(c,i){
-    if(i===18){c.className='flag';c.setAttribute('data-tip','One location, two high results|Copper, and lead on a follow-up test. Across all samples, the average for both metals was below the state limit.');}
-    else c.setAttribute('data-tip','Sampled location|One of 19 locations on the landfill where the material was most concentrated.');
   });
   fill('days',96,function(c,i){
     if(i===0){c.className='hit';c.setAttribute('data-tip','1 odor violation notice|The only notice in the 96 days before the incident.');}
@@ -960,7 +1022,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
   }
 
   /* ---------- Reveal on scroll ---------- */
-  var revealSel='.head,.crew,.standing li,.readings-total,.test,.epa,.offer,.note,.relief > *,.diagram,.pair > div,.study,.odor-card,.hotline,.actions,.keyfigs li,.standing-head';
+  var revealSel='.stay > div,.head,.crew,.standing li,.readings-total,.test,.epa,.offer,.note,.relief > *,.diagram,.pair > div,.study,.odor-card,.hotline,.actions,.keyfigs li,.standing-head';
   var items=[].slice.call(document.querySelectorAll(revealSel));
   items.forEach(function(el){
     el.classList.add('rv');
@@ -997,7 +1059,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
   var crew=document.getElementById('crew');
   if(crew){crew.addEventListener('mouseover',function(e){var g=e.target.dataset&&e.target.dataset.grp;crew.classList.add('touched');crew.classList.toggle('hl-reg',g==='reg');crew.classList.toggle('hl-add',g==='add');});
     crew.addEventListener('mouseleave',function(){crew.classList.remove('hl-reg','hl-add');});}
-  ['sites','days'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('mouseover',function(){el.classList.add('touched')});});
+  ['days'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('mouseover',function(){el.classList.add('touched')});});
 
   /* Diagram <-> numbered figures */
   var dia=document.getElementById('diagram'),marks=[].slice.call(document.querySelectorAll('.marks li'));

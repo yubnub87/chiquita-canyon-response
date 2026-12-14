@@ -28,13 +28,18 @@ deleted (see README).
 - If a request is unclear or would change what the page claims, ask before
   changing it.
 
+## Time-limited content
+- The hotel accommodations section (`#hotels`) covers December 12 to 25, 2026.
+  After the program ends, remove it and the "see the details" sentence that
+  links to it in the Community support note, unless the client says otherwise.
+
 ## Design
 - Keep the existing design, colors, fonts and animations unless asked to change
   them. Fonts are self-hosted in `fonts/` (Source Serif 4 and Public Sans).
 - Everything (HTML, CSS, JavaScript) is in `index.html`. Some charts are
   proportional to the numbers: the readings bar (`.stack`, flex values), the
   benzene bar (`.benz .fill` width = reading / 10 ppb), the relief bars (`.money`,
-  widths relative to $23.5M), the 19 sample dots, the 260 crew dots, the 96 day
+  widths relative to $23.5M), the 260 crew dots, the 96 day
   squares and the 10-segment odor survey bar (generated in the script at the end
   of the file). Keep them in step with the numbers.
 - New images: WebP, no more than about twice their displayed size, `loading="lazy"`
