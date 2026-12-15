@@ -1,8 +1,10 @@
 # Working on this site
 
 This repository is the Chiquita Canyon "How Chiquita Canyon has responded" page.
-`main` is deployed about a minute after each push to Cloudflare Workers at
-https://chiquita-canyon-response.flexpoint.workers.dev/. The old Netlify copy
+`main` is deployed about a minute after each push to Cloudflare Workers. The live
+address is https://chiquitacanyonresponse.com/ (chiquitacanyonfacts.com and the
+www addresses redirect there; the Worker also answers at
+https://chiquita-canyon-response.flexpoint.workers.dev/). The old Netlify copy
 (https://chiquita-canyon-response.netlify.app/) also deploys `main` until it's
 deleted (see README).
 
@@ -63,7 +65,8 @@ python3 -m http.server 8000
 ```
 Then open http://localhost:8000.
 
-## Launch checklist (when the client approves)
-- Remove `<meta name="robots" content="noindex, nofollow">` from `index.html`.
-- Remove the `X-Robots-Tag` rule from `_headers`.
-- If the page moves to a custom domain, update the `og:url` and `og:image` addresses.
+## Search engines and sharing
+- The site is live and indexable. `/admin/` and `/api/` stay out of search
+  (`robots.txt`, `_headers`, and the admin page's own robots tag).
+- `og:url`, `og:image` and the canonical link point to
+  https://chiquitacanyonresponse.com/. If the main domain ever changes, update them.

@@ -28,14 +28,17 @@ and the `@netlify/blobs` dependency.
 Run the page and admin locally as Cloudflare does (needs a `.dev.vars` file with
 the settings below, ignored by git): `npm install && npx wrangler dev`.
 
-## Before launch
-- Remove `<meta name="robots" content="noindex, nofollow">` from `index.html`.
-- Remove the `X-Robots-Tag` rule from `_headers`.
+## Domains
+Live at https://chiquitacanyonresponse.com/ (the canonical address).
+In Cloudflare, the Worker has custom domains for chiquitacanyonresponse.com,
+www.chiquitacanyonresponse.com, chiquitacanyonfacts.com and
+www.chiquitacanyonfacts.com; Redirect Rules send www and the facts domain to
+https://chiquitacanyonresponse.com with a 301.
 
 ## Admin (edit the page by chatting with Claude)
 `/admin/` is a password-protected page where the client types a change in plain
 words. Claude edits `index.html` on a `draft` branch, the preview beside the chat
-shows the draft, and **Publish** moves it to `main` (Netlify then deploys it).
+shows the draft, and **Publish** moves it to `main` (Cloudflare then deploys it).
 **Discard** throws the draft away.
 
 - `admin/index.html`: the admin page.
