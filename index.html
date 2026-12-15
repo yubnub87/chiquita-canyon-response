@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://chiquita-canyon-response.flexpoint.workers.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="How Chiquita Canyon has responded: 0 validated offsite air readings above California’s acute health-based exposure levels and 30,000+ chemical readings, Nov. 16 to Dec. 3; $23.5M in direct relief; 402 gas extraction wells.">
+<meta property="og:image:alt" content="How Chiquita Canyon has responded: 0 validated offsite air readings above California’s acute health-based exposure levels and 30,000+ chemical readings, Nov. 16 to Dec. 3; $23.5M in direct relief; 402 gas extraction wells through Dec. 8, 2026.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -128,7 +128,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 .crew-legend span.reg::before{background:var(--green-deep)}
 .crew-legend b{font-family:var(--serif);font-weight:600;font-size:19px;color:var(--ink)}
 
-.chrono{margin-top:clamp(56px,7vw,84px);position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px}
+.chrono-head{margin-top:clamp(56px,7vw,84px)}
+.chrono{margin-top:22px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 clamp(28px,4vw,56px)}
+.chrono li:nth-child(2) p{max-width:40em}
 .chrono::before{content:"";position:absolute;left:0;right:0;top:46px;height:2px;background:var(--ink)}
 .chrono li{position:relative}
 .chrono .date{font-family:var(--serif);font-size:26px;letter-spacing:-.01em;line-height:1;display:block;height:34px}
@@ -138,10 +140,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 .chrono p{font-size:15.5px;line-height:1.55;color:var(--ink-soft)}
 .chrono p+p{margin-top:8px}
 
-.standing-head{margin-top:clamp(56px,7vw,80px)}
-.standing{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.standing li{background:var(--green-deep);color:#fff;padding:26px 26px 28px;font-family:var(--serif);font-size:21px;line-height:1.35}
-.standing li svg{width:30px;height:30px;margin-bottom:18px;color:var(--sage)}
 
 /* 02 · Results */
 .readings-total{margin-top:48px}
@@ -330,8 +328,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 .offer:hover,.study:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(21,50,42,.45)}
 .offer svg{transition:transform .3s ease}
 .offer:hover svg{transform:translateY(-3px) rotate(-4deg)}
-.standing li{transition:background .2s}
-.standing li:hover{background:var(--green)}
 .chrono li:hover .pin{background:var(--clay);border-color:var(--clay)}
 .stack div{transition:filter .15s,transform 1s cubic-bezier(.2,.7,.2,1)}
 .stack div:hover,.money .bar:hover,.survey-bar i:hover{filter:brightness(1.25)}
@@ -436,7 +432,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
   .chrono li{border-top:2px solid var(--ink);padding-top:18px}
   .chrono .pin{position:absolute;top:-8px;left:0;margin:0}
   .chrono .date{height:auto;margin-bottom:10px}
-  .standing{grid-template-columns:1fr}
   .tests,.offers{grid-template-columns:1fr}
   .studies{grid-template-columns:1fr;gap:16px}
   .study-track,.study::before,.study::after{display:none}
@@ -531,7 +526,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 <section class="hero" id="top">
   <svg class="hero-topo" id="topo" aria-hidden="true"></svg>
   <div class="wrap">
-    <p class="dateline"><span class="tag">Response summary</span><span class="dot" aria-hidden="true"></span><span>Information as of December&nbsp;14, 2026</span></p>
+    <p class="dateline"><span class="tag">Response summary</span><span class="dot" aria-hidden="true"></span><span>Information as of December&nbsp;15, 2026</span></p>
     <h1>How Chiquita Canyon has <em>responded</em></h1>
     <p class="dek">What happened on November 16, what testing found, the support offered to neighbors, and the long-term work to control the landfill reaction.</p>
     <p class="oped">Chiquita Canyon residents deserve the facts. <a href="https://signalscv.com/2026/12/kevin-green-chiquita-canyon-residents-deserve-the-facts/" target="_blank" rel="noopener">Read more here.</a></p>
@@ -539,7 +534,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
       <li><a href="#results"><span class="num">0</span><p>validated offsite air readings above California’s acute health-based exposure levels, Nov.&nbsp;16 to Dec.&nbsp;3</p><span class="go">See test results</span></a></li>
       <li><a href="#results"><span class="num">30,000+</span><p>chemical readings taken in and around the community, Nov.&nbsp;16 to Dec.&nbsp;3</p><span class="go">See test results</span></a></li>
       <li><a href="#support"><span class="num">$23.5M</span><p>in direct relief paid to neighbors, March 2024 to February 2025</p><span class="go">See community support</span></a></li>
-      <li><a href="#long-term"><span class="num">402</span><p>gas extraction wells installed to control the landfill reaction</p><span class="go">See long-term work</span></a></li>
+      <li><a href="#long-term"><span class="num">402</span><p>gas extraction wells installed to control the landfill reaction, through Dec.&nbsp;8, 2026</p><span class="go">See long-term work</span></a></li>
     </ul>
   </div>
 </section>
@@ -563,19 +558,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
       </figure>
     </div>
 
-    <ol class="chrono watch" aria-label="Sequence of events">
-      <li class="hot"><span class="date">Nov. 16</span><span class="pin"></span><p>Drill hits a pressurized pocket; gas and particulate material released at the drilling site.</p><p>Work stopped and the borehole sealed that night.</p></li>
-      <li><span class="date">Nov. 17</span><span class="pin"></span><p>Cleanup begins with about 200 added personnel.</p><p>County enforcement agency surveys nearby communities.</p></li>
-      <li><span class="date">Nov. 17<small>to</small>Dec. 3</span><span class="pin"></span><p>More than 30,000 chemical readings taken. Relief Center, hotel rooms and air purifiers offered to neighbors.</p></li>
-      <li><span class="date">Today</span><span class="pin"></span><p>No drilling until a work plan is agreed with U.S.&nbsp;EPA.</p></li>
+    <p class="kicker chrono-head" id="chrono-head">Here’s what happened</p>
+    <ol class="chrono watch" aria-labelledby="chrono-head">
+      <li class="hot"><span class="date">November 16</span><span class="pin"></span><p>Drill hits a pressurized pocket; gas and particulate material released at the drilling site.</p><p>Work stopped and the borehole was sealed that night.</p></li>
+      <li><span class="date">Since November 17</span><span class="pin"></span><p>Cleanup begins with about 200 added personnel.</p><p>An outside firm took more than 13,500 additional air readings in nearby communities. Those readings didn’t detect any chemicals of concern. In a Nov.&nbsp;30 letter, the U.S. Environmental Protection Agency said those results were consistent with what regulators found in their own monitoring.</p><p>No drilling at Chiquita will occur until a work plan is agreed upon with the U.S.&nbsp;EPA.</p><p>Chiquita has distributed air purifiers to neighbors and is paying for hotel accommodations for eligible residents.</p></li>
     </ol>
-
-    <p class="kicker standing-head">Where things stand</p>
-    <ul class="standing">
-      <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M10 16.5l4 4 8-9"/></svg>The borehole has released nothing since it was sealed.</li>
-      <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M16 8v8l5 3"/></svg>Extra crews remain on site around the clock for the cleanup.</li>
-      <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="5" width="18" height="23" rx="1"/><path d="M11 11h10M11 16h10M11 21h6"/></svg>Chiquita has committed not to drill again until a work plan is agreed with U.S.&nbsp;EPA.</li>
-    </ul>
   </div>
 </section>
 
@@ -748,7 +735,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
         <g fill="#15322a">
           <rect x="223" y="124" width="14" height="12"/><rect x="283" y="121" width="14" height="12"/><rect x="343" y="119" width="14" height="12"/><rect x="403" y="117" width="14" height="12"/><rect x="463" y="115" width="14" height="12"/>
         </g>
-        <g class="hs" data-k="1" stroke="transparent" stroke-width="16" data-tip="402 gas extraction wells|Installed through Nov. 13, 2026, to pull gas out of the landfill."><line x1="230" y1="124" x2="230" y2="262"/><line x1="290" y1="121" x2="290" y2="280"/><line x1="350" y1="119" x2="350" y2="236"/><line x1="410" y1="117" x2="410" y2="280"/><line x1="470" y1="115" x2="470" y2="266"/></g></g>
+        <g class="hs" data-k="1" stroke="transparent" stroke-width="16" data-tip="402 gas extraction wells|Installed through Dec. 8, 2026, to pull gas out of the landfill."><line x1="230" y1="124" x2="230" y2="262"/><line x1="290" y1="121" x2="290" y2="280"/><line x1="350" y1="119" x2="350" y2="236"/><line x1="410" y1="117" x2="410" y2="280"/><line x1="470" y1="115" x2="470" y2="266"/></g></g>
         <g class="part p2"><g class="pumps" fill="#2f6a55" stroke="#fffdf8" stroke-width="1.5">
           <rect x="224" y="268" width="12" height="20" rx="3"/><rect x="284" y="282" width="12" height="20" rx="3"/><rect x="404" y="282" width="12" height="20" rx="3"/><rect x="464" y="268" width="12" height="20" rx="3"/>
         </g>
@@ -790,7 +777,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
       <figcaption class="cap"><span>Simplified cross-section · not to scale</span><span class="swipe">Swipe to see all →</span></figcaption>
     </figure>
     <ul class="marks watch">
-      <li data-k="1" tabindex="0"><span class="tag">1</span><span class="num">402</span><p>gas extraction wells installed through Nov.&nbsp;13, 2026</p></li>
+      <li data-k="1" tabindex="0"><span class="tag">1</span><span class="num">402</span><p>gas extraction wells installed through Dec.&nbsp;8, 2026</p></li>
       <li data-k="2" tabindex="0"><span class="tag">2</span><span class="num">200+</span><p>pumps drawing liquid out of those wells</p></li>
       <li data-k="3" tabindex="0"><span class="tag">3</span><span class="num">5</span><p>thermal oxidizers, plus 3 permanent flares, destroying the gas captured</p></li>
       <li data-k="4" tabindex="0"><span class="tag">4</span><span class="num">40</span><p>probes tracking temperatures in and around the reaction mitigation area</p></li>
@@ -954,7 +941,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
 <footer class="site-foot">
   <div class="wrap">
     <a class="brand" href="#top">Chiquita Canyon <span>Landfill</span></a>
-    <p>Information as of December 14, 2026. Figures come from Chiquita Canyon’s published updates, its December 3, 2026 court filing and the public reports linked above.</p>
+    <p>Information as of December 15, 2026. Figures come from Chiquita Canyon’s published updates, its December 3, 2026 court filing and the public reports linked above.</p>
   </div>
 </footer>
 
@@ -1022,7 +1009,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offse
   }
 
   /* ---------- Reveal on scroll ---------- */
-  var revealSel='.stay > div,.head,.crew,.standing li,.readings-total,.test,.epa,.offer,.note,.relief > *,.diagram,.pair > div,.study,.odor-card,.hotline,.actions,.keyfigs li,.standing-head';
+  var revealSel='.stay > div,.head,.crew,.readings-total,.test,.epa,.offer,.note,.relief > *,.diagram,.pair > div,.study,.odor-card,.hotline,.actions,.keyfigs li,.chrono-head';
   var items=[].slice.call(document.querySelectorAll(revealSel));
   items.forEach(function(el){
     el.classList.add('rv');
