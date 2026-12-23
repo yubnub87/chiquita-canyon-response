@@ -31,7 +31,7 @@ deleted (see README).
   changing it.
 
 ## Time-limited content
-- The hotel accommodations section (`#hotels`) covers December 12 to 25, 2026.
+- The hotel accommodations section (`#hotels`) covers December 12 to 27, 2026.
   After the program ends, remove it and the "see the details" sentence that
   links to it in the Community support note, unless the client says otherwise.
 
